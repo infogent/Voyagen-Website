@@ -10,6 +10,30 @@
   // "Get the app" buttons open the right store on a phone.
   if (store) document.querySelectorAll('[data-smart]').forEach(function (a) { a.href = store; });
 
+  // Current numbers from the Infogent Studio. The ones in the HTML stay if this fails.
+  var list = document.getElementById('by-country'), asof = document.getElementById('asof');
+  if (list && asof && window.fetch) fetch('/numbers.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !(d.destinations > 0) || !(d.countries > 0)) return;
+    document.querySelectorAll('[data-n]').forEach(function (el) {
+      var v = d[el.getAttribute('data-n')];
+      if (v) el.textContent = v;
+    });
+    var top = (d.topCountries || []).filter(function (c) { return c.name && c.destinations > 0; })
+      .sort(function (a, b) { return b.destinations - a.destinations; }).slice(0, 11);
+    if (!top.length) return;
+    list.style.setProperty('--max', top[0].destinations);
+    list.replaceChildren.apply(list, top.map(function (c) {
+      var li = document.createElement('li'), name = document.createElement('span'), line = document.createElement('i'), count = document.createElement('b');
+      name.textContent = c.name; count.textContent = c.destinations;
+      line.style.setProperty('--n', c.destinations);
+      li.append(name, line, count);
+      return li;
+    }));
+    var more = d.countries - top.length;
+    asof.textContent = (more > 0 ? 'And ' + more + ' more ' + (more === 1 ? 'country' : 'countries') + '. ' : '') + 'Destination count as of ' +
+      new Date(d.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+  }).catch(function () {});
+
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   if (btn && menu) {
     var set = function (open) {

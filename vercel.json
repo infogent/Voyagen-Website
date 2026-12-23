@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [{ "source": "/numbers.json", "destination": "https://www.infogent.ai/voyagen/numbers" }],
   "headers": [
     {
       "source": "/(.*)",

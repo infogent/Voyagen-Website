@@ -74,10 +74,10 @@
     </div>
   </div>
   <dl class="wrap stats">
-    <div><dt>destinations</dt><dd>693</dd></div>
-    <div><dt>countries</dt><dd>38</dd></div>
-    <div><dt>points of interest</dt><dd>10,000+</dd></div>
-    <div><dt>languages</dt><dd>50</dd></div>
+    <div><dt>destinations</dt><dd data-n="destinations">693</dd></div>
+    <div><dt>countries</dt><dd data-n="countries">38</dd></div>
+    <div><dt>points of interest</dt><dd data-n="pointsOfInterest">10,000+</dd></div>
+    <div><dt>languages</dt><dd data-n="languages">50</dd></div>
   </dl>
 </section>
 
@@ -112,7 +112,7 @@
     <ul class="flist">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><h3>Audio stories</h3><p>Narrated stories for landmarks and points of interest, so you learn what you are looking at without reading a guidebook.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Maps</h3><p>Find points of interest around you on a map and see where each story takes place.</p></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><h3>50 languages</h3><p>Listen in the language you are most comfortable with, even if the people around you speak another.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><h3><span data-n="languages">50</span> languages</h3><p>Listen in the language you are most comfortable with, even if the people around you speak another.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9z"/></svg><h3>Virtual tours</h3><p>Explore places from home before you travel, so you know what to look forward to.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M5.5 18a6.5 6.5 0 0 1 13 0M12 11.500V9M10 8.500h4"/></svg><h3>Digital concierge</h3><p>Hotels and venues appear in the app with links to their services, offers and information.</p></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><h3>AI Chat trip planner</h3><p>Ask Voyagen to plan your trip and get ideas for what to see, eat and do.</p></li>
@@ -172,12 +172,12 @@
 <section class="dest" id="destinations">
   <div class="wrap dest-grid">
     <div>
-      <h2>693 destinations in 38 countries</h2>
+      <h2><span data-n="destinations">693</span> destinations in <span data-n="countries">38</span> countries</h2>
       <p class="sub">From Paris and Rome to Cairo, Luxor, Muscat, Doha and Riyadh, and growing every week.</p>
       <p>Is somewhere you love missing? <a href="mailto:info@infogent.ai?subject=Suggest%20a%20destination%20for%20Voyagen&amp;body=I%20would%20like%20to%20see%20this%20place%20in%20Voyagen%3A%0A">Suggest a destination</a></p>
     </div>
     <div>
-      <ul class="bars-list" aria-label="Destinations by country">
+      <ul class="bars-list" id="by-country" aria-label="Destinations by country">
         <li><span>France</span><i style="--n:234"></i><b>234</b></li>
         <li><span>Saudi Arabia</span><i style="--n:85"></i><b>85</b></li>
         <li><span>Egypt</span><i style="--n:66"></i><b>66</b></li>
@@ -190,7 +190,7 @@
         <li><span>United Kingdom</span><i style="--n:19"></i><b>19</b></li>
         <li><span>Qatar</span><i style="--n:16"></i><b>16</b></li>
       </ul>
-      <p class="asof">And 27 more countries. Destination count as of 17 December 2026.</p>
+      <p class="asof" id="asof">And 27 more countries. Destination count as of 17 December 2026.</p>
     </div>
   </div>
 </section>
@@ -230,7 +230,7 @@
     <div>
       <details open><summary>Is Voyagen really free?</summary><p>Yes. The app is free to download and use on iPhone and Android.</p></details>
       <details><summary>Do I need to create an account?</summary><p>No. There is no sign-up and no login. Download the app, open it and start exploring.</p></details>
-      <details><summary>Which languages can I listen in?</summary><p>Stories are available in 50 languages, so everyone in your group can follow along in their own.</p></details>
+      <details><summary>Which languages can I listen in?</summary><p>Stories are available in <span data-n="languages">50</span> languages, so everyone in your group can follow along in their own.</p></details>
       <details><summary>Can I use it before I travel?</summary><p>Yes. Start a virtual tour, spin the globe and visit cities and landmarks from home.</p></details>
       <details><summary>Can I choose the kind of places I see?</summary><p>Yes. Filter the map by categories such as landmarks, museums and parks.</p></details>
       <details><summary>How can my hotel or tour company take part?</summary><p>We offer a free three-month pilot. <a href="#hotels">See what it includes</a>, then write to us and we will set it up with you.</p></details>
