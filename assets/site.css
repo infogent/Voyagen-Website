@@ -171,7 +171,10 @@ footer{background:#07122F;color:var(--pale);padding:52px 0}
 .foot{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:start}
 .foot-brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 footer a{color:#fff}
-footer nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.social{display:flex;gap:4px;margin:0 -11px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.social a:hover{background:rgba(255,255,255,.12)}
 footer nav a{text-decoration:none}
 footer nav a:hover{text-decoration:underline}
 .foot .legal{grid-column:1/-1;font-size:15px;margin:0;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
