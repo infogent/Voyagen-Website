@@ -66,7 +66,8 @@
     var go = document.getElementById('listen-btn'), note = document.getElementById('listen-note'), label = document.getElementById('listen-label');
     var idle = label.textContent;
     var REGION = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', ar: 'ar-SA' };
-    var intro = note.textContent, run = 0;
+    var speeds = document.getElementById('listen-speed');
+    var intro = note.textContent, run = 0, speed = 1, pos = 0;
     var current = function () { return box.querySelector('.listen-text p:not([hidden])'); };
     var stop = function () {
       run++;
@@ -79,27 +80,39 @@
       var all = synth.getVoices().filter(function (v) { return v.lang.toLowerCase().slice(0, 2) === lang; });
       return all.filter(function (v) { return /natural|google|premium|enhanced/i.test(v.name); })[0] || all[0];
     };
-    if (!synth) go.hidden = true;
+    if (!synth) go.hidden = speeds.hidden = true;
     else synth.getVoices(); // starts loading the voice list
     box.addEventListener('change', function (e) {
+      if (e.target.name === 'story-speed') {
+        speed = Number(e.target.value);
+        if (!box.classList.contains('playing')) return;
+        // The speed of a running voice cannot change, so go on from the current word.
+        // The short wait is for browsers that drop speech started right after cancel().
+        var from = pos; stop(); box.classList.add('playing'); label.textContent = 'Stop';
+        var id = run; setTimeout(function () { if (id === run) play(from); }, 80);
+        return;
+      }
       stop(); note.textContent = intro;
       box.querySelectorAll('.listen-text p').forEach(function (p) { p.hidden = p.lang !== e.target.value; });
     });
     go.addEventListener('click', function () {
-      if (box.classList.contains('playing')) { stop(); return; }
+      if (box.classList.contains('playing')) stop(); else play(0);
+    });
+    function play(from) {
       var p = current(), text = p.textContent, voice = voiceFor(p.lang);
       if (!voice && synth.getVoices().length) {
         note.textContent = 'This browser has no voice for that language. You can read the story here and hear it in the app.';
         return;
       }
-      stop();
-      var id = run, u = new SpeechSynthesisUtterance(text);
-      u.lang = voice ? voice.lang.replace('_', '-') : REGION[p.lang]; if (voice) u.voice = voice; u.rate = .95;
+      stop(); pos = from;
+      var id = run, u = new SpeechSynthesisUtterance(text.slice(from));
+      u.lang = voice ? voice.lang.replace('_', '-') : REGION[p.lang]; if (voice) u.voice = voice; u.rate = .95 * speed;
       u.onboundary = function (e) {
         if (id !== run || (e.name && e.name !== 'word')) return;
-        var word = text.slice(e.charIndex).match(/^\S+/); if (!word) return;
+        var at = from + e.charIndex, word = text.slice(at).match(/^\S+/); if (!word) return;
+        pos = at;
         var m = document.createElement('mark'); m.textContent = word[0];
-        p.replaceChildren(text.slice(0, e.charIndex), m, text.slice(e.charIndex + word[0].length));
+        p.replaceChildren(text.slice(0, at), m, text.slice(at + word[0].length));
       };
       u.onend = function () { if (id === run) stop(); };
       u.onerror = function () {
@@ -108,7 +121,7 @@
       };
       box.classList.add('playing'); label.textContent = 'Stop'; note.textContent = intro;
       synth.speak(u);
-    });
+    }
     window.addEventListener('pagehide', stop);
   })();
 

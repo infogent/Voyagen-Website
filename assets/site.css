@@ -117,7 +117,10 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .listen-text p{grid-area:1/1}
 .listen-text p[hidden]{display:block;visibility:hidden}
 .listen-text mark{background:#CFE4FF;color:inherit;border-radius:4px;box-shadow:0 0 0 2px #CFE4FF}
-.listen-row{display:flex;align-items:center;gap:20px}
+.listen-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.listen .speed{margin:0;gap:6px}
+.listen .speed span{padding:8px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.listen .speed[hidden]{display:none}
 .listen-row .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font-family:inherit;min-height:48px}
 .listen-row .btn[hidden]{display:none}
 .listen-row svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
