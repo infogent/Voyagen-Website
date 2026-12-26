@@ -51,8 +51,8 @@
   var play = document.getElementById('play'), video = document.getElementById('video');
   if (play && video) play.addEventListener('click', function () {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/vzLahrPKf-M?autoplay=1&rel=0&playsinline=1';
-    f.title = 'Voyagen demo video';
+    f.src = 'https://www.youtube-nocookie.com/embed/wJ6JiAro_9c?autoplay=1&rel=0&playsinline=1';
+    f.title = 'Voyagen video';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
