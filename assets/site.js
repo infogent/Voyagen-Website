@@ -60,68 +60,36 @@
     f.focus();
   });
 
-  // Story sample: read aloud by the browser, with the current word marked.
-  var box = document.getElementById('listen'), synth = window.speechSynthesis;
+  // Story sample: the narration from the app, one file per language.
+  var box = document.getElementById('listen');
   if (box) (function () {
     var go = document.getElementById('listen-btn'), note = document.getElementById('listen-note'), label = document.getElementById('listen-label');
-    var idle = label.textContent;
-    var REGION = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', ar: 'ar-SA' };
-    var speeds = document.getElementById('listen-speed');
-    var intro = note.textContent, run = 0, speed = 1, pos = 0;
-    var current = function () { return box.querySelector('.listen-text p:not([hidden])'); };
-    var stop = function () {
-      run++;
-      // Some phones drop the next story if cancel() is called while nothing is playing.
-      if (synth && (synth.speaking || synth.pending)) synth.cancel();
-      var p = current(); p.textContent = p.textContent;
-      box.classList.remove('playing'); label.textContent = idle;
+    var intro = note.textContent, audio = new Audio(), lang = 'en', speed = 1;
+    var show = function (playing) {
+      box.classList.toggle('playing', playing); label.textContent = playing ? 'Stop' : 'Listen';
     };
-    var voiceFor = function (lang) {
-      var all = synth.getVoices().filter(function (v) { return v.lang.toLowerCase().slice(0, 2) === lang; });
-      return all.filter(function (v) { return /natural|google|premium|enhanced/i.test(v.name); })[0] || all[0];
+    var stop = function () { audio.pause(); show(false); };
+    var fail = function () {
+      stop(); note.textContent = 'The narration could not play in this browser. You can read the story here and hear it in the app.';
     };
-    if (!synth) go.hidden = speeds.hidden = true;
-    else synth.getVoices(); // starts loading the voice list
+    audio.onended = stop;
     box.addEventListener('change', function (e) {
       if (e.target.name === 'story-speed') {
-        speed = Number(e.target.value);
-        if (!box.classList.contains('playing')) return;
-        // The speed of a running voice cannot change, so go on from the current word.
-        // The short wait is for browsers that drop speech started right after cancel().
-        var from = pos; stop(); box.classList.add('playing'); label.textContent = 'Stop';
-        var id = run; setTimeout(function () { if (id === run) play(from); }, 80);
+        speed = Number(e.target.value); audio.playbackRate = speed;
         return;
       }
-      stop(); note.textContent = intro;
-      box.querySelectorAll('.listen-text p').forEach(function (p) { p.hidden = p.lang !== e.target.value; });
+      stop(); note.textContent = intro; lang = e.target.value;
+      box.querySelectorAll('.listen-text p').forEach(function (p) { p.hidden = p.lang !== lang; });
     });
     go.addEventListener('click', function () {
-      if (box.classList.contains('playing')) stop(); else play(0);
+      if (box.classList.contains('playing')) { stop(); return; }
+      note.textContent = intro; show(true);
+      audio.src = 'assets/voice/' + lang + '.mp3';
+      // Loading a new file resets the speed, so both values are set each time.
+      audio.defaultPlaybackRate = audio.playbackRate = speed;
+      // Stopping before the sound has loaded is reported as AbortError, which is not a fault.
+      audio.play().catch(function (e) { if (e.name !== 'AbortError') fail(); });
     });
-    function play(from) {
-      var p = current(), text = p.textContent, voice = voiceFor(p.lang);
-      if (!voice && synth.getVoices().length) {
-        note.textContent = 'This browser has no voice for that language. You can read the story here and hear it in the app.';
-        return;
-      }
-      stop(); pos = from;
-      var id = run, u = new SpeechSynthesisUtterance(text.slice(from));
-      u.lang = voice ? voice.lang.replace('_', '-') : REGION[p.lang]; if (voice) u.voice = voice; u.rate = .95 * speed;
-      u.onboundary = function (e) {
-        if (id !== run || (e.name && e.name !== 'word')) return;
-        var at = from + e.charIndex, word = text.slice(at).match(/^\S+/); if (!word) return;
-        pos = at;
-        var m = document.createElement('mark'); m.textContent = word[0];
-        p.replaceChildren(text.slice(0, at), m, text.slice(at + word[0].length));
-      };
-      u.onend = function () { if (id === run) stop(); };
-      u.onerror = function () {
-        if (id !== run) return;
-        stop(); note.textContent = 'The sample could not play in this browser. You can read the story here and hear it in the app.';
-      };
-      box.classList.add('playing'); label.textContent = 'Stop'; note.textContent = intro;
-      synth.speak(u);
-    }
     window.addEventListener('pagehide', stop);
   })();
 
