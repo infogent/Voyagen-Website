@@ -48,10 +48,10 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .qr{flex:none;width:104px;font-size:14px;line-height:1.3;color:var(--pale);text-align:center}
 .qr img{border-radius:10px;margin-bottom:8px}
 .globe{position:relative;width:min(620px,52vw);justify-self:start}
-.globe:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#9CCBFF;box-shadow:0 0 26px 7px rgba(150,205,255,.75),0 0 110px 22px rgba(30,116,232,.7)}
+.globe:before{content:"";position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;background:#9CCBFF;box-shadow:0 0 26px 7px rgba(150,205,255,.75),0 0 110px 22px rgba(30,116,232,.7)}
 .globe img{position:relative}
 /* sound waves around the globe, taken from the waves in the logo */
-.wave{position:absolute;inset:0;border-radius:50%;border:2px solid var(--sky)}
+.wave{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:50%;border:2px solid var(--sky)}
 .w1{transform:scale(1.13);opacity:.34}
 .w2{transform:scale(1.27);opacity:.2}
 .w3{transform:scale(1.42);opacity:.1}
@@ -76,14 +76,16 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .steps li:not(:last-child):after{content:"";position:absolute;left:19px;top:44px;bottom:12px;width:2px;background:var(--line)}
 .steps p,.flist p{color:var(--mute);margin-top:4px}
 .video{position:relative;width:min(310px,78vw);aspect-ratio:9/16;margin:0 auto}
-.video button{all:unset;cursor:pointer;position:absolute;inset:0;border-radius:26px;overflow:hidden}
+/* older iPads have no aspect-ratio, so the padding keeps the height */
+@supports not (aspect-ratio:1){.video:before{content:"";display:block;padding-top:177.78%}}
+.video button{all:unset;cursor:pointer;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:26px;overflow:hidden}
 .video button:focus-visible{outline:4px solid var(--sky);outline-offset:-4px}
 .video button img{width:100%;height:100%;object-fit:cover}
 .pbtn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.6)}
 .pbtn svg{width:40px;fill:#fff}
 .video button:hover .pbtn{background:var(--deep)}
 .plabel{position:absolute;left:0;right:0;bottom:0;padding:16px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:26px}
+.video iframe{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;border:0;border-radius:26px}
 .vlink{text-align:center;margin-top:16px;font-size:16px}
 
 /* features */
@@ -107,7 +109,7 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .listen{background:#fff;border-radius:24px;padding:28px}
 .listen fieldset{border:0;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .listen label{position:relative;cursor:pointer}
-.listen input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.listen input{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .listen label span{display:block;padding:8px 16px;border-radius:999px;border:1px solid #7D90B0;font-weight:600;font-size:16px;line-height:1.5}
 .listen label:hover span{border-color:var(--blue)}
 .listen input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -200,6 +202,8 @@ footer nav a:hover{text-decoration:underline}
 .simple p{text-wrap:balance;color:var(--pale);max-width:30em;margin:16px 0 28px;font-size:19px}
 .simple .stores{justify-content:center}
 
+/* small laptops and tablets on their side: keep the whole globe on the screen */
+@media(max-width:1300px){.globe{width:100%}}
 @media(max-width:1080px){.qr{display:none}}
 @media(max-width:900px){
 .menu-btn{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
@@ -227,6 +231,11 @@ footer nav a:hover{text-decoration:underline}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:12px}
 .shots figure{flex:0 0 min(66vw,270px);scroll-snap-align:center}
 .foot{grid-template-columns:minmax(0,1fr)}
+}
+/* tablets held upright: show all four app screens, without sideways scrolling */
+@media(min-width:601px) and (max-width:900px){
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,270px));justify-content:space-evenly;gap:44px 28px;overflow:visible;padding-bottom:0}
+.offer{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:760px){footer{padding-bottom:110px}}
 @media(max-width:600px){
