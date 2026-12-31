@@ -15,7 +15,9 @@
   if (list && asof && window.fetch) fetch('/numbers.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !(d.destinations > 0) || !(d.countries > 0)) return;
     document.querySelectorAll('[data-n]').forEach(function (el) {
-      var v = d[el.getAttribute('data-n')];
+      var key = el.getAttribute('data-n'), v = d[key];
+      // The Studio sends a plain number; the app speaks at least that many languages.
+      if (key === 'languages' && typeof v === 'number') v += '+';
       if (v) el.textContent = v;
     });
     var top = (d.topCountries || []).filter(function (c) { return c.name && c.destinations > 0; })
