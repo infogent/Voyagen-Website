@@ -7,6 +7,11 @@
   // Download page: phones go straight to their own store.
   if (store && document.body.hasAttribute('data-redirect')) { location.replace(store); return; }
 
+  // Copyright year: follows the calendar, never earlier than the year in the page.
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = Math.max(Number(el.textContent), new Date().getFullYear());
+  });
+
   // "Get the app" buttons open the right store on a phone.
   if (store) document.querySelectorAll('[data-smart]').forEach(function (a) { a.href = store; });
 
