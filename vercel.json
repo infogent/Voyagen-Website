@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node --test build.test.mjs && node build.mjs",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [{ "source": "/numbers.json", "destination": "https://www.infogent.ai/voyagen/numbers" }],
